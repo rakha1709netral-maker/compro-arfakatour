@@ -2,7 +2,8 @@
 @extends('layouts')
 
 {{-- 2. Tentukan judul khusus untuk tab browser halaman ini --}}
-@section('title', 'Destinasi - Arfaka Tour and Travel')
+@section('title', (isset($lokasi) ? 'Paket Wisata ' . $lokasi : 'Destinasi') . ' - Arfaka Tour & Travel')
+@section('meta_description', 'Temukan pilihan paket wisata ' . ($lokasi ?? 'domestik dan mancanegara') . ' terbaik dari ARFAKA Tour Organizer.')
 
 {{-- 3. Masukkan semua isi halaman ke dalam section 'content' --}}
 @section('content')
@@ -22,25 +23,25 @@
             <nav class="flex mt-8 text-sm md:text-xl font-medium" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}" class="text-white hover:text-travel-tertiary-dark">Beranda</a>
                 <span class="mx-2 text-white">/</span>
-                <a href="{{ route('packages.tipe') }}" class="text-white hover:text-travel-tertiary-dark">Pilih Kota</a>
-                @if (request('lokasi'))
+                <a href="{{ route('packages.by-tipe', $tipe) }}" class="text-white hover:text-travel-tertiary-dark capitalize">{{ $tipe }}</a>
+                @if (!empty($lokasi))
                     <span class="mx-2 text-white">/</span>
-                    <span class="text-travel-tertiary">{{ request('lokasi') }}</span>
+                    <span class="text-travel-tertiary">{{ $lokasi }}</span>
                 @endif
             </nav>
 
             {{-- JUDUL DINAMIS --}}
             <h1 class="text-4xl md:text-6xl font-black text-white leading-tight mt-2">
-                @if (request('lokasi'))
-                    Paket Wisata di <span class="text-travel-primary">{{ request('lokasi') }}</span>
+                @if (!empty($lokasi))
+                    Paket Wisata di <span class="text-travel-primary">{{ $lokasi }}</span>
                 @else
                     Temukan <span class="text-travel-primary">Petualangan</span><br>Selanjutnya di Sini
                 @endif
             </h1>
 
             <p class="mt-4 text-gray-300 text-lg max-w-2xl mx-auto md:mx-0 hidden md:block">
-                @if (request('lokasi'))
-                    Jelajahi keajaiban tersembunyi dan destinasi ikonik yang ada di {{ request('lokasi') }}.
+                @if (!empty($lokasi))
+                    Jelajahi keajaiban tersembunyi dan destinasi ikonik yang ada di {{ $lokasi }}.
                 @else
                     Jelajahi keajaiban tersembunyi dan destinasi ikonik. Pilih paket perjalanan yang dirancang khusus untuk
                     Anda.
@@ -64,7 +65,7 @@
                 {{-- Input text 'cari' --}}
                 <input type="search" name="cari" value="{{ request('cari') }}"
                     class="block w-full p-4 pl-12 text-gray-900 shadow-xl rounded-full bg-white focus:ring-travel-primary focus:border-travel-primary transition-all outline-none border border-gray-200"
-                    placeholder="Cari destinasi @if (request('lokasi')) di {{ request('lokasi') }} @endif">
+                    placeholder="Cari destinasi @if (!empty($lokasi)) di {{ $lokasi }} @endif">
 
                 <button type="submit"
                     class="cursor-pointer text-white absolute right-2.5 bottom-2.5 bg-travel-primary hover:bg-travel-primary-dark font-bold rounded-full text-sm px-6 py-2 transition-colors">

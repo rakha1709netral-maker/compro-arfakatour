@@ -6,7 +6,7 @@
     {{-- Bagian Gambar --}}
     <div class="relative overflow-hidden">
         <img class="w-full h-60 object-cover transition-transform duration-700 group-hover:scale-110"
-            src="{{ Storage::url($paket->image) }}" alt="{{ $paket->name }}" />
+            src="{{ Storage::url($paket->image) }}" alt="{{ $paket->name }}" loading="lazy" />
 
         <div
             class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold text-gray-800 shadow-sm">

@@ -23,3 +23,5 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 resources/views/pengingatGW.txt
+/database/database.sqlite.bak_*
+/database/*.sqlite.bak*

@@ -2,7 +2,9 @@
 @extends('layouts')
 
 {{-- 2. Tentukan judul khusus untuk tab browser halaman ini --}}
-@section('title', 'Detail Paket - Arfaka Tour and Travel')
+@section('title', $package->name . ' - Arfaka Tour & Travel')
+@section('meta_description', \Illuminate\Support\Str::limit(strip_tags($package->description ?? $package->name . ' - ' . $package->location), 155))
+@section('og_image', $package->image ? Storage::url($package->image) : asset('img/posterHome.webp'))
 
 {{-- 3. Masukkan semua isi halaman ke dalam section 'content' --}}
 @section('content')
@@ -47,6 +49,7 @@
                 </section>
 
                 {{-- rencana perjalanan --}}
+                @if ($package->itineraries->isNotEmpty())
                 <section>
                     <h2 class="text-2xl font-bold text-gray-900 mb-6">Rencana Perjalanan</h2>
                     <div class="space-y-6">
@@ -80,6 +83,7 @@
                         @endforeach
                     </div>
                 </section>
+                @endif
 
                 <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="bg-white rounded-2xl p-6 border border-green-100 shadow-sm">
@@ -181,18 +185,26 @@
                 </section>
 
                 {{-- Tampilan Tabel Excel --}}
-                @if ($package->details->isNotEmpty())
+                @php
+                    $filteredDetails = $package->details->filter(fn($d) => !str_starts_with(strtolower(trim($d->participant_count)), 'contoh:'));
+                @endphp
+                @if ($filteredDetails->isNotEmpty())
                     @php
-                        $grouped = $package->details->groupBy('participant_count');
+                        $labelMap = [
+                            'sunset_trip' => 'Sunset Trip',
+                            'medium_trip' => 'Medium Trip',
+                            'long_trip'   => 'Long Trip',
+                        ];
+                        $grouped = $filteredDetails->groupBy('participant_count');
 
                         // ✅ Pakai urutan dari kolom urutan_trip, bukan dari pluck
                         $tipeTrips = collect($package->trip_sequence ?? [])
-                            ->filter(fn($t) => $package->details->pluck('trip_type')->contains($t))
+                            ->filter(fn($t) => $filteredDetails->pluck('trip_type')->contains($t))
                             ->values();
 
                         // Fallback jika urutan_trip kosong
                         if ($tipeTrips->isEmpty()) {
-                            $tipeTrips = $package->details->pluck('trip_type')->unique()->values();
+                            $tipeTrips = $filteredDetails->pluck('trip_type')->unique()->values();
                         }
 
                         $urutanPeserta = ['2 PAX', '3 PAX', '4 PAX', '5-9 PAX', '10 PAX'];
@@ -287,10 +299,13 @@
             <div class="lg:w-1/3">
                 <div class="bg-white rounded-3xl p-8 border border-gray-200 shadow-xl sticky top-28">
                     <div class="mb-6">
-                        <span class="text-gray-500 text-sm font-medium">Harga Mulai Dari</span>
+                        <span class="text-gray-500 text-sm font-medium">Estimasi Mulai Dari</span>
                         <div class="text-3xl font-black text-gray-900 mt-1">
                             Rp {{ number_format($package->price, 0, ',', '.') }}
                         </div>
+                        <p class="text-xs text-gray-400 mt-1 leading-relaxed">
+                            *Harga estimasi per peserta, dapat berubah menyesuaikan tanggal &amp; jumlah peserta.
+                        </p>
                     </div>
 
                     <div class="space-y-4 mb-8">
@@ -316,14 +331,15 @@
                     </div>
 
                     @php
+                        $waNumber = \App\Models\CompanyProfile::formatWhatsapp($no_wa ?? '');
                         $pesanWA =
-                            "Halo Nravel,\nSaya tertarik dengan paket *" .
+                            "Halo Arfaka Tour & Travel,\nSaya tertarik dengan paket *" .
                             $package->name .
-                            "*.\nMohon info ketersediaan dan pemesanannya.";
-                        $urlWA = 'https://wa.me/' . $no_wa . '?text=' . urlencode($pesanWA);
+                            "* (" . $package->duration . ").\nMohon info ketersediaan, rincian harga resmi, dan pemesanannya.";
+                        $urlWA = $waNumber ? ('https://wa.me/' . $waNumber . '?text=' . urlencode($pesanWA)) : '#';
                     @endphp
 
-                    <a href="{{ $urlWA }}" target="_blank"
+                    <a href="{{ $urlWA }}" @if($waNumber) target="_blank" rel="noopener noreferrer" @endif
                         class="block w-full text-center bg-gray-900 hover:bg-black text-travel-tertiary font-bold text-lg py-4 rounded-full transition-colors shadow-lg">
                         Pesan via WhatsApp
                     </a>

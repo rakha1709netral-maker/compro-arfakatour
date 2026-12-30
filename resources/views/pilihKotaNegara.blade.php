@@ -1,6 +1,6 @@
 @extends('layouts')
 
-@section('title', $tipe . ' - Arfaka Tour and Travel')
+@section('title', 'Destinasi ' . ucfirst($tipe) . ' - Arfaka Tour & Travel')
 
 @section('content')
     <div class="min-h-screen bg-gray-50 pt-32 pb-20">

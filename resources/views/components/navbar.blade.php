@@ -27,8 +27,12 @@
     </div>
 
     <div class="flex items-center space-x-3 md:space-x-4">
-        {{-- no wa berasal/disimpan dari .env --}}
-        <a href="https://wa.me/{{ $company->phone ?? '' }}?text={{ urlencode('Halo Arfaka Tour & Travel, saya ingin berkonsultasi mengenai rencana perjalanan wisata.') }}" target="_blank"
+        @php
+            $waPhone = \App\Models\CompanyProfile::formatWhatsapp($company->phone ?? '');
+            $waDefaultText = urlencode('Halo Arfaka Tour & Travel, saya ingin berkonsultasi mengenai rencana perjalanan wisata.');
+            $waHref = $waPhone ? "https://wa.me/{$waPhone}?text={$waDefaultText}" : '/custom-paket';
+        @endphp
+        <a href="{{ $waHref }}" @if($waPhone) target="_blank" rel="noopener noreferrer" @endif
             class="hidden md:flex items-center cursor-pointer bg-lime-400 text-gray-900 p-2 md:p-4 rounded-full hover:bg-lime-500 transition">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
                 class="bi bi-whatsapp" viewBox="0 0 16 16">
@@ -39,7 +43,7 @@
         </a>
 
         {{-- dropdown button --}}
-        <button id="openSidebarBtn"
+        <button id="openSidebarBtn" aria-label="Buka menu navigasi"
             class="lg:hidden p-2 rounded-lg active:border border-gray-950 transition cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                 class="size-8 text-gray-950">
@@ -67,7 +71,7 @@
 
     <div class="flex items-center justify-between p-6 border-b border-gray-300">
         <span class="text-2xl font-bold text-gray-900 tracking-tight">Menu</span>
-        <button id="closeSidebarBtn"
+        <button id="closeSidebarBtn" aria-label="Tutup menu navigasi"
             class="p-2 text-gray-500 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 rounded-full transition cursor-pointer">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
@@ -105,7 +109,7 @@
                 </a>
                 <a href="{{ route('packages.by-tipe', 'mancanegara') }}"
                     class="text-base {{ request()->is('paket-wisata/mancanegara') ? 'text-travel-primary font-bold' : 'text-gray-600 hover:text-travel-primary' }} font-medium transition-colors cursor-pointer">
-                    Manca Negara
+                    Mancanegara
                 </a>
             </div>
         </div>
@@ -115,15 +119,14 @@
             class="text-lg font-medium transition-colors {{ request()->is('galeri') ? 'text-travel-primary font-bold' : 'text-gray-700 hover:text-travel-primary' }}">
             Galeri
         </a>
-        <a href="/about"
-            class="text-lg font-medium transition-colors {{ request()->is('about') ? 'text-travel-primary font-bold' : 'text-gray-700 hover:text-travel-primary' }}">
+        <a href="/tentang-arfaka"
+            class="text-lg font-medium transition-colors {{ request()->is('tentang-arfaka') || request()->is('about') ? 'text-travel-primary font-bold' : 'text-gray-700 hover:text-travel-primary' }}">
             Tentang
         </a>
     </nav>
 
     <div class="p-6 border-t border-gray-100">
-        {{-- no wa berasal/disimpan dari .env --}}
-        <a href="https://wa.me/{{ $company->phone ?? '' }}?text=test untuk direct ke wa" target="_blank"
+        <a href="{{ $waHref }}" @if($waPhone) target="_blank" rel="noopener noreferrer" @endif
             class="flex w-full justify-center gap-3 text-center bg-lime-400 text-gray-900 py-3 rounded-xl font-semibold hover:bg-lime-500 transition shadow-md">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
                 class="bi bi-whatsapp" viewBox="0 0 16 16">
@@ -139,8 +142,8 @@
 
 {{-- CTA WA Button --}}
 <div class="fixed bottom-8 right-8 z-20 md:hidden">
-    <a href="https://wa.me/{{ $company->phone ?? '' }}?text=test untuk direct ke wa" target="_blank"
-        class="flex items-center cursor-pointer bg-lime-400 text-gray-900 p-4 md:p-4 rounded-full hover:bg-lime-500 transition">
+    <a href="{{ $waHref }}" @if($waPhone) target="_blank" rel="noopener noreferrer" @endif aria-label="Konsultasi via WhatsApp"
+        class="flex items-center cursor-pointer bg-lime-400 text-gray-900 p-4 md:p-4 rounded-full hover:bg-lime-500 transition shadow-lg">
         <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-whatsapp"
             viewBox="0 0 16 16">
             <path

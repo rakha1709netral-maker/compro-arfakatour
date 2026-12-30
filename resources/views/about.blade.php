@@ -2,7 +2,8 @@
 @extends('layouts')
 
 {{-- 2. Tentukan judul khusus untuk tab browser halaman ini --}}
-@section('title', 'Tentang - Arfaka Tour and Travel')
+@section('title', 'Tentang Kami - Arfaka Tour & Travel')
+@section('meta_description', 'Mengenal lebih dekat PT. Arfaka Pratama Abadi (ARFAKA Tour Organizer), penyedia jasa tour travel, outbound, gathering, dan event organizer terpercaya.')
 
 {{-- 3. Masukkan semua isi halaman ke dalam section 'content' --}}
 @section('content')
@@ -159,10 +160,10 @@
                 </div>
             </div>
             <div class="lg:w-1/2 grid grid-cols-2 gap-4">
-                <img src="https://images.unsplash.com/photo-1528277342758-f1d7613953a2?q=80&w=500"
-                    class="w-full h-48 md:h-64 object-cover rounded-2xl shadow-md mt-8" alt="Traveling">
-                <img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?q=80&w=500"
-                    class="w-full h-48 md:h-64 object-cover rounded-2xl shadow-md" alt="Nature">
+                <img src="{{ asset('img/posterHome.webp') }}"
+                    class="w-full h-48 md:h-64 object-cover rounded-2xl shadow-md mt-8" alt="Perjalanan Wisata Bersama Arfaka Tour">
+                <img src="{{ asset('img/homepage.avif') }}"
+                    class="w-full h-48 md:h-64 object-cover rounded-2xl shadow-md" alt="Destinasi Alam Indonesia Arfaka Tour">
             </div>
         </div>
 

@@ -1,36 +1,33 @@
 <?php
 
 use App\Http\Controllers\GalleryController;
-use App\Models\Pakets; // Pastikan Model di-import di atas (ini class data dummy JIKA SUDAH ADA DATABASE HAPUS!)
-use App\Models\HeroSlider; // Pastikan Model di-import di atas (ini class data dummy JIKA SUDAH ADA DATABASE HAPUS!)
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\TravelPackageController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\TravelPackageController;
+use Illuminate\Support\Facades\Route;
 
-// route home
+// Halaman utama
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Halaman detail paket, detail sengaja taruh paling atas agar tidak  Tumpang Tindih Urutan Rute (Route Shadowing)
+// Halaman detail paket (ditaruh di atas agar tidak terjadi route shadowing)
 Route::get('/paket-wisata/detail/{slug}', [TravelPackageController::class, 'show'])
     ->name('packages.detailPaket');
 
-// Halaman utama (pilih domestik/mancanegara)
+// Halaman pilih tipe (domestik / mancanegara)
 Route::get('/paket-wisata', [HomeController::class, 'showLocations'])
     ->name('packages.tipe');
 
 // Halaman pilih lokasi
 Route::get('/paket-wisata/{tipe}', [TravelPackageController::class, 'byTipe'])
     ->name('packages.by-tipe')
-    ->where('tipe', 'domestik|mancanegara'); // batasi hanya 2 nilai ini
+    ->where('tipe', 'domestik|mancanegara');
 
 // Halaman listing per lokasi
 Route::get('/paket-wisata/{tipe}/{lokasi}', [TravelPackageController::class, 'byLokasi'])
     ->name('packages.lokasiPaket');
 
-Route::view('/custom-paket', 'customPaket');
-Route::view('/tentang-arfaka', 'about');
-Route::view('/about','about');
+Route::view('/custom-paket', 'customPaket')->name('packages.custom');
+Route::get('/tentang-arfaka', [HomeController::class, 'about'])->name('about');
+Route::get('/about', [HomeController::class, 'about']);
 
-// Rute Halaman Galeri
+// Halaman galeri
 Route::get('/galeri', [GalleryController::class, 'galeri'])->name('gallery');

@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 

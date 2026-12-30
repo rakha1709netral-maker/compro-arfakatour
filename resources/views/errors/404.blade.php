@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
@@ -13,7 +13,7 @@
     <link rel="icon" type="image/webp" href="{{ asset('img/logoWeb.webp') }}">
 
     {{-- Judul Dinamis --}}
-    <title>@yield('title', 'Arfaka Tour And Travel')</title>
+    <title>Halaman Tidak Ditemukan (404) - Arfaka Tour and Travel</title>
 </head>
 
 <body class="font-sans antialiased text-gray-950 flex flex-col min-h-screen">

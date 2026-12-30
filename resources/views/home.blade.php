@@ -2,7 +2,8 @@
 @extends('layouts')
 
 {{-- 2. Tentukan judul khusus untuk tab browser halaman ini --}}
-@section('title', 'Beranda - Arfaka Tour and Travel')
+@section('title', 'Beranda - ARFAKA Tour Organizer (Arfaka Tour & Travel)')
+@section('meta_description', 'ARFAKA Tour Organizer melayani paket wisata domestik & mancanegara, private trip, open trip, family gathering, corporate outing, outbound, dan study tour.')
 
 {{-- 3. Masukkan semua isi halaman ke dalam section 'content' --}}
 @section('content')
@@ -16,38 +17,27 @@
                 @foreach ($banners as $banner)
                     <div class="relative min-w-full h-full bg-gray-900">
                         {{-- Image Slider --}}
-                        <img src="{{ Storage::url($banner->image) }}" alt="Carousel Image" class="w-full h-full object-cover">
+                        <img src="{{ Storage::url($banner->image) }}" alt="{{ $banner->title ?? 'Banner Arfaka Tour & Travel' }}" class="w-full h-full object-cover">
 
-                        {{-- Overlay Gradien Hitam (PENTING agar teks terbaca) --}}
-                        <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent"></div>
+                        {{-- Overlay Gradien Hitam (di bagian bawah agar teks terbaca tanpa menutupi fokus gambar tengah) --}}
+                        <div class="absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-transparent"></div>
 
-                        {{-- Text Slider (Sudah pakai Flexbox Center) --}}
-                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-                            {{-- Judul Utama --}}
-                            <h1
-                                class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white drop-shadow-xl mb-4 tracking-tight leading-tight max-w-4xl">
-                                {{ $banner->text }}
-                            </h1>
-
-                            {{-- Subjudul --}}
-                            @if ($banner->subtext)
-                                <p class="text-white/75 text-base md:text-xl max-w-2xl mb-8 leading-relaxed font-light">
-                                    {{ $banner->subtext }}
-                                </p>
+                        {{-- Bottom CTA Overlay --}}
+                        <div class="absolute inset-x-0 bottom-14 md:bottom-10 flex flex-col items-center justify-end text-center px-6">
+                            @if ($banner->title)
+                                <h2 class="text-xl md:text-3xl font-extrabold text-white drop-shadow-lg mb-3 tracking-tight">
+                                    {{ $banner->title }}
+                                </h2>
                             @endif
-
-                            {{-- Tombol CTA --}}
-                            @if ($banner->button)
-                                <a href="{{ $banner->link ?? '#' }}"
-                                    class="group/btn inline-flex items-center gap-3 bg-travel-tertiary hover:bg-travel-tertiary text-gray-900 font-bold text-sm md:text-base px-8 py-4 rounded-full shadow-2xl shadow-amber-500/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-amber-400/50 uppercase tracking-widest">
-                                    Lihat Paket Wisata
-                                    <svg class="w-4 h-4 transition-transform group-hover/btn:translate-x-1" fill="none"
-                                        stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                                    </svg>
-                                </a>
-                            @endif
+                            <a href="{{ $banner->link ?: route('packages.tipe') }}"
+                                class="group/btn inline-flex items-center gap-2 bg-travel-tertiary hover:bg-travel-tertiary-dark text-gray-950 font-bold text-xs md:text-sm px-6 py-3 rounded-full shadow-xl transition-all duration-300 hover:-translate-y-0.5 uppercase tracking-wider">
+                                Lihat Paket Wisata
+                                <svg class="w-4 h-4 transition-transform group-hover/btn:translate-x-1" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </a>
                         </div>
                     </div>
                 @endforeach
@@ -222,7 +212,7 @@
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        @foreach ([['icon' => 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', 'label' => 'Berlisensi & Terpercaya'], ['icon' => 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z', 'label' => 'Harga Transparan'], ['icon' => 'M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z', 'label' => 'Support 24 Jam'], ['icon' => 'M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z', 'label' => '10.000+ Klien Puas']] as $item)
+                        @foreach ([['icon' => 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', 'label' => 'Tim & Guide Berpengalaman'], ['icon' => 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z', 'label' => 'Transparansi Biaya'], ['icon' => 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z', 'label' => 'Itinerary Fleksibel'], ['icon' => 'M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z', 'label' => 'Layanan Responsif']] as $item)
                             <div
                                 class="flex items-center gap-3 bg-white rounded-xl px-4 py-3 border border-gray-100 shadow-sm">
                                 <div
@@ -323,6 +313,7 @@
             </div>
 
             {{-- Logo Marquee: Mitra & Instansi --}}
+            @if ($partners->isNotEmpty())
             <section class="w-full py-6 border-y border-gray-100 overflow-hidden">
                 <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-12 mb-8">
                     <p class="text-center text-xs text-gray-400 uppercase tracking-widest font-semibold">
@@ -379,6 +370,7 @@
                     </div>
                 </div>
             </section>
+            @endif
 
         </div>
     </section>
@@ -451,12 +443,18 @@
                         </div>
                     </div>
 
-                    <div class="mt-12 flex justify-center md:justify-start">
-                        <a href="https://wa.me/{{ $no_wa }}" target="_blank"
-                            class="inline-block bg-travel-tertiary text-gray-950 text-sm font-bold uppercase tracking-wider px-10 py-4 rounded hover:bg-travel-tertiary-dark hover:text-gray-900 transition-colors">
-                            Hubungi Kami
-                        </a>
-                    </div>
+                    @php
+                        $waHomePhone = \App\Models\CompanyProfile::formatWhatsapp($no_wa ?? '');
+                        $waHomeText = urlencode('Halo Arfaka Tour & Travel, saya ingin berkonsultasi mengenai rencana paket wisata.');
+                    @endphp
+                    @if ($waHomePhone)
+                        <div class="mt-12 flex justify-center md:justify-start">
+                            <a href="https://wa.me/{{ $waHomePhone }}?text={{ $waHomeText }}" target="_blank" rel="noopener noreferrer"
+                                class="inline-block bg-travel-tertiary text-gray-950 text-sm font-bold uppercase tracking-wider px-10 py-4 rounded hover:bg-travel-tertiary-dark hover:text-gray-900 transition-colors">
+                                Hubungi Kami
+                            </a>
+                        </div>
+                    @endif
                 </div>
 
                 <div class="w-full lg:w-1/2 relative">

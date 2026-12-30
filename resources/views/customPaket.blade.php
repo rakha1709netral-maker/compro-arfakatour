@@ -465,7 +465,7 @@ ${notes}
 
 Apakah memungkinkan untuk dibuatkan paket dengan detail seperti di atas? Ditunggu informasi lebih lanjutnya ya. Terima kasih!`;
 
-                        const waNumber = '{{ env('WHATSAPP_NUMBER') }}';
+                        const waNumber = '{{ \App\Models\CompanyProfile::formatWhatsapp($company->phone ?? '') }}';
                         const encoded = encodeURIComponent(message);
                         window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
                     }
