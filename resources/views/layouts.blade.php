@@ -25,7 +25,7 @@
     <link rel="icon" type="image/webp" href="{{ asset('img/logoWeb.webp') }}">
 </head>
 
-<body class="font-sans antialiased text-gray-950 bg-white flex flex-col min-h-screen">
+<body class="font-sans antialiased text-gray-950 bg-white flex flex-col min-h-screen overflow-x-hidden">
 
     {{-- Navbar selalu tampil di atas --}}
     <x-navbar />

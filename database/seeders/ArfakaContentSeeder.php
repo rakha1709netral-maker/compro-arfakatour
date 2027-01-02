@@ -8,6 +8,7 @@ use App\Models\CompanyProfile;
 use App\Models\Gallery;
 use App\Models\TravelPackage;
 use App\Models\TravelPackageDetail;
+use App\Models\TravelPackageGallery;
 use App\Models\TravelPackageItinerary;
 use App\Models\TravelPackagePoint;
 use Illuminate\Database\Seeder;
@@ -21,6 +22,7 @@ class ArfakaContentSeeder extends Seeder
         $categories = $this->seedCategories();
         $this->polishExistingPackages($categories);
         $this->seedReferencePackages($categories);
+        $this->seedAllPackageDetailsAndGalleries();
         $this->polishGalleries();
     }
 
@@ -93,6 +95,7 @@ class ArfakaContentSeeder extends Seeder
                 'original_price' => null,
                 'duration' => '5 Hari 4 Malam',
                 'location' => 'BALI',
+                'image' => 'packages-thumbnails/bali-paradise.webp',
                 'description' => 'Nikmati pesona Pulau Dewata selama 5 hari 4 malam bersama Arfaka Tour Organizer. Perjalanan mencakup destinasi ikonik mulai dari kawasan budaya Ubud, panorama Danau Beratan Bedugul, keindahan tebing Uluwatu, hingga suasana santai pantai selatan Bali dengan pilihan akomodasi dan itinerary fleksibel sesuai kebutuhan rombongan Anda.',
             ]);
             $bali->categories()->syncWithoutDetaching([
@@ -136,6 +139,7 @@ class ArfakaContentSeeder extends Seeder
                 'original_price' => null,
                 'duration' => '5 Hari 4 Malam',
                 'location' => 'JAKARTA',
+                'image' => 'packages-thumbnails/jakarta-monas.webp',
                 'description' => 'Jelajahi sisi historis, modern, hingga wisata keluarga terbaik di ibu kota bersama Arfaka Tour Organizer. Program dirancang ideal untuk study tour, corporate outing, maupun family gathering dengan rute terkurasi dari kawasan Kota Tua, Monas, Taman Mini Indonesia Indah, hingga rekreasi Ancol dan Kepulauan Seribu.',
             ]);
             $jakarta->categories()->syncWithoutDetaching([
@@ -244,7 +248,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 1150000,
                 'duration' => '3 Hari 2 Malam',
                 'location' => 'PANGANDARAN',
-                'image' => 'packages-galleries/ahG3rt28bDBiPKWwNP2orTQVDdzIKhhq0iA4rVBR.jpg',
+                'image' => 'packages-thumbnails/pangandaran-green-canyon.webp',
                 'categories' => ['open-trip', 'family-gathering', 'corporate-outing'],
                 'description' => 'Nikmati liburan seru di pesisir selatan Jawa Barat bersama Arfaka Tour Organizer. Paket ini menggabungkan wisata bahari Pantai Pangandaran, petualangan body rafting di Green Canyon (Cukang Taneuh), hingga sunset di Pantai Batu Karas dan Citumang. Estimasi harga mulai dari Rp 1.150.000/orang dan dapat disesuaikan untuk rombongan kantor atau keluarga.',
                 'itineraries' => [
@@ -276,7 +280,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 1250000,
                 'duration' => '3 Hari 2 Malam',
                 'location' => 'BANDUNG',
-                'image' => 'packages-galleries/qJMQsbs0K5GoYvPwHaiipFrSbq4l6P3c8ItfIsxi.jpg',
+                'image' => 'packages-thumbnails/bandung-kawah-putih.webp',
                 'categories' => ['private-trip', 'family-gathering', 'study-tour'],
                 'description' => 'Rasakan sejuknya udara Kota Kembang dalam perjalanan 3 hari 2 malam mengunjungi destinasi populer di Lembang dan Ciwidey. Dari panorama Kawah Putih, hamparan kebun teh Rancabali, hingga wisata kuliner dan belanja ikonik di pusat kota Bandung. Harga merupakan estimasi mulai dari yang fleksibel sesuai jumlah peserta.',
                 'itineraries' => [
@@ -307,7 +311,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 850000,
                 'duration' => '2 Hari 1 Malam',
                 'location' => 'DIENG',
-                'image' => 'packages-galleries/Z00NHekVRnk2k3pRCmyBe01fQZiBoTMuYb8Gi5Au.jpg',
+                'image' => 'packages-thumbnails/dieng-sikunir.webp',
                 'categories' => ['open-trip', 'private-trip'],
                 'description' => 'Saksikan keindahan matahari terbit dari Puncak Sikunir dan jelajahi pesona negeri di atas awan Dataran Tinggi Dieng. Paket 2 hari 1 malam mencakup Kawah Sikidang, Kompleks Candi Arjuna, Telaga Warna, serta wisata kuliner khas Wonosobo. Harga merupakan estimasi mulai dari yang ekonomis dan transparan.',
                 'itineraries' => [
@@ -337,7 +341,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 1350000,
                 'duration' => '3 Hari 2 Malam',
                 'location' => 'YOGYAKARTA',
-                'image' => 'packages-galleries/ibIQVguy6oNNjXUBGCTKxDbXqUGMiAnJ2UuhGmHF.jpg',
+                'image' => 'packages-thumbnails/yogyakarta-prambanan.webp',
                 'categories' => ['study-tour', 'family-gathering', 'corporate-outing'],
                 'description' => 'Padukan kekayaan budaya Jawa dengan petualangan seru di Yogyakarta selama 3 hari 2 malam. Mulai dari Lava Tour Gunung Merapi menggunakan jeep, kemegahan Candi Prambanan, menyusuri pesisir Gunungkidul atau Tebing Breksi, hingga suasana malam Malioboro yang hangat. Harga merupakan estimasi mulai dari untuk rombongan.',
                 'itineraries' => [
@@ -367,7 +371,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 1450000,
                 'duration' => '3 Hari 2 Malam',
                 'location' => 'BROMO - MALANG',
-                'image' => 'packages-galleries/Uj4HDqJKciIuPjNF0Oss9x64EdqaJY7bqSh6swbK.jpg',
+                'image' => 'packages-thumbnails/bromo-malang.webp',
                 'categories' => ['open-trip', 'private-trip', 'corporate-outing'],
                 'description' => 'Rasakan pengalaman ikonik mengejar matahari terbit di Penanjakan Gunung Bromo dengan Jeep 4x4, dilanjutkan menjelajahi Pasir Berbisik, Padang Savana Teletubbies, dan Kawah Bromo. Perjalanan disempurnakan dengan udara sejuk Kota Batu Malang serta Museum Angkut atau Jatim Park. Estimasi harga mulai dari Rp 1.450.000/orang.',
                 'itineraries' => [
@@ -397,7 +401,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 3250000,
                 'duration' => '3 Hari 2 Malam',
                 'location' => 'LABUAN BAJO',
-                'image' => 'packages-galleries/oFU55YaTMftBf70Ok7zG8JGjvtSNfVgrsemElOTP.png',
+                'image' => 'packages-thumbnails/labuan-bajo-padar.webp',
                 'categories' => ['open-trip', 'private-trip', 'honeymoon'],
                 'description' => 'Berlayar mengarungi perairan biru Taman Nasional Komodo menggunakan kapal Phinisi selama 3 hari 2 malam. Kunjungi Pulau Padar yang ikonik, Pink Beach, Pulau Komodo, Taka Makassar, Manta Point, hingga Pulau Kanawa dengan fasilitas menginap di atas kapal yang nyaman. Harga merupakan estimasi mulai dari per peserta.',
                 'itineraries' => [
@@ -428,7 +432,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 5950000,
                 'duration' => '4 Hari 3 Malam',
                 'location' => 'SINGAPURA - MALAYSIA',
-                'image' => 'packages-galleries/2WHHtJxc8g4E3hr7yUJsuZ3peFYIRVzDnrdjiilU.jpg',
+                'image' => 'packages-thumbnails/singapura-malaysia.webp',
                 'categories' => ['open-trip', 'private-trip', 'family-gathering'],
                 'description' => 'Jelajahi dua negara tetangga favorit Asia Tenggara dalam satu perjalanan praktis 4 hari 3 malam bersama Arfaka Tour Organizer. Kunjungi ikon Merlion Park, Gardens by the Bay, Universal Studios area di Singapura, lalu menyeberang ke Melaka, Putrajaya, Genting Highlands, dan Menara Kembar Petronas di Kuala Lumpur. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -461,7 +465,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 6250000,
                 'duration' => '4 Hari 3 Malam',
                 'location' => 'THAILAND',
-                'image' => 'packages-galleries/RIHCBvNqvDAqGBh4dON0GeB65NZc0Ip7hx2LDZey.jpg',
+                'image' => 'packages-thumbnails/bangkok-pattaya.webp',
                 'categories' => ['open-trip', 'private-trip', 'corporate-outing'],
                 'description' => 'Nikmati serunya wisata belanja, budaya, dan kuliner halal-friendly di Bangkok dan Pattaya selama 4 hari 3 malam. Kunjungi Wat Arun, menyusuri Sungai Chao Phraya, Nong Nooch Village di Pattaya, hingga night market populer di Bangkok. Harga merupakan estimasi mulai dari yang dapat disesuaikan untuk grup.',
                 'itineraries' => [
@@ -493,7 +497,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 650000,
                 'duration' => '2 Hari 1 Malam',
                 'location' => 'KEPULAUAN SERIBU',
-                'image' => 'galleries/01M42GG80YRFPF9W374QKYSHM5.jpg',
+                'image' => 'packages-thumbnails/kepulauan-seribu.webp',
                 'categories' => ['open-trip', 'family-gathering', 'corporate-outing'],
                 'description' => 'Liburan singkat bebas macet ke Kepulauan Seribu (Pulau Pari / Pulau Tidung / Pulau Harapan) selama 2 hari 1 malam. Nikmati aktivitas snorkeling di perairan jernih, jelajah pulau, bersepeda santai di tepi pantai, hingga makan malam BBQ bersama rombongan. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -522,7 +526,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 750000,
                 'duration' => '2 Hari 1 Malam',
                 'location' => 'BOGOR - PUNCAK',
-                'image' => 'packages-galleries/DYwDLFmhSyskyJVHw6dnmmuyWpD6ZiGauK7fxK4m.jpg',
+                'image' => 'packages-thumbnails/bogor-puncak.webp',
                 'categories' => ['corporate-outing', 'family-gathering', 'private-trip'],
                 'description' => 'Program spesial Arfaka Tour Organizer untuk kebutuhan company gathering, team building, dan outbound di kawasan sejuk Bogor & Puncak. Dilengkapi fasilitator berpengalaman, fun games kekompakan tim, malam keakraban, dan akomodasi resort/villa nyaman. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -551,7 +555,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 800000,
                 'duration' => '2 Hari 1 Malam',
                 'location' => 'ANYER - BANTEN',
-                'image' => 'packages-galleries/eDI8Nu8KflOUSwxhqfaDx5hbXy4SPrQN2OIU4SGR.jpg',
+                'image' => 'packages-thumbnails/anyer-banten.webp',
                 'categories' => ['family-gathering', 'corporate-outing'],
                 'description' => 'Nikmati suasana pantai yang tenang dan mudah dijangkau dari Jabodetabek untuk acara family gathering maupun corporate outing di Anyer. Dilengkapi sesi fun games pantai, gala dinner, dan waktu santai bersama keluarga atau rekan kerja. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -580,7 +584,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 850000,
                 'duration' => '2 Hari 1 Malam',
                 'location' => 'GARUT',
-                'image' => 'packages-galleries/mvrcvuDCbhFNY6kSS9YhM7zfdgnZu7hi4DY3UppH.jpg',
+                'image' => 'packages-thumbnails/garut-papandayan.webp',
                 'categories' => ['private-trip', 'open-trip', 'family-gathering'],
                 'description' => 'Segarkan pikiran di Kota Intan Garut selama 2 hari 1 malam. Jelajahi pesona Kawah Papandayan dan Hutan Mati yang fotogenik, berendam di pemandian air panas alami Cipanas, serta wisata kuliner khas Sunda dan oleh-oleh Dodol Garut. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -609,7 +613,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 1850000,
                 'duration' => '3 Hari 2 Malam',
                 'location' => 'BELITUNG',
-                'image' => 'packages-galleries/ahG3rt28bDBiPKWwNP2orTQVDdzIKhhq0iA4rVBR.jpg',
+                'image' => 'packages-thumbnails/belitung-lengkuas.webp',
                 'categories' => ['private-trip', 'open-trip', 'family-gathering'],
                 'description' => 'Jelajahi keindahan gugusan pulau granit di Negeri Laskar Pelangi, Belitung, selama 3 hari 2 malam. Kunjungi Pulau Lengkuas dengan mercusuar ikoniknya, Pulau Pasir, Pantai Tanjung Tinggi, Replika SD Laskar Pelangi, serta Museum Kata Andrea Hirata. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -639,7 +643,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 2150000,
                 'duration' => '3 Hari 2 Malam',
                 'location' => 'LOMBOK',
-                'image' => 'galleries/XfU4USi49lJR5EFgeKMhYky4N0kBQBUU0lbMgCwM.jpg',
+                'image' => 'packages-thumbnails/lombok-gili.webp',
                 'categories' => ['open-trip', 'private-trip', 'family-gathering'],
                 'description' => 'Eksplorasi keindahan alam dan budaya Pulau Seribu Masjid dalam paket wisata Lombok 3 hari 2 malam. Mulai dari snorkeling di Gili Trawangan, mengunjungi Desa Adat Sade, Pantai Kuta Mandalika, Bukit Merese, hingga belanja mutiara dan tenun khas Lombok. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -669,7 +673,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 3450000,
                 'duration' => '4 Hari 3 Malam',
                 'location' => 'LOMBOK',
-                'image' => 'packages-galleries/ibIQVguy6oNNjXUBGCTKxDbXqUGMiAnJ2UuhGmHF.jpg',
+                'image' => 'packages-thumbnails/lombok-honeymoon.webp',
                 'categories' => ['honeymoon', 'private-trip', 'luxury-trip'],
                 'description' => 'Rayakan momen bulan madu romantis berdua di Lombok selama 4 hari 3 malam. Dilengkapi private transport, menginap di resort/villa pilihan, romantic sunset dinner di tepi pantai, snorkeling privat di Gili Nanggu/Gili Trawangan, serta kunjungan ke Bukit Merese. Harga merupakan estimasi mulai dari per orang.',
                 'itineraries' => [
@@ -700,7 +704,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 6950000,
                 'duration' => '4 Hari 3 Malam',
                 'location' => 'RAJA AMPAT',
-                'image' => 'packages-thumbnails/K7iraeY2NhBatEATDuEswPUZrPoNTVkbW02wJi14.png',
+                'image' => 'packages-thumbnails/raja-ampat-piaynemo.webp',
                 'categories' => ['open-trip', 'private-trip', 'luxury-trip'],
                 'description' => 'Wujudkan impian mengunjungi surga bahari Indonesia Timur di Raja Ampat selama 4 hari 3 malam. Nikmati panorama ikonik gugusan karst Piaynemo, Telaga Bintang, Pasir Timbul, Desa Wisata Arborek, hingga Kali Biru Warsambin dengan pendampingan tim lokal berpengalaman. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -732,7 +736,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 1350000,
                 'duration' => '3 Hari 2 Malam',
                 'location' => 'BANYUWANGI',
-                'image' => 'packages-galleries/Z00NHekVRnk2k3pRCmyBe01fQZiBoTMuYb8Gi5Au.jpg',
+                'image' => 'packages-thumbnails/banyuwangi-ijen.webp',
                 'categories' => ['open-trip', 'private-trip'],
                 'description' => 'Jelajahi pesona "The Sunrise of Java" Banyuwangi selama 3 hari 2 malam. Saksikan fenomena langka Blue Fire di Kawah Ijen, savana Afrika ala Taman Nasional Baluran, hutan magis De Djawatan, hingga sunset menawan di Pantai Pulau Merah. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -762,7 +766,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 1250000,
                 'duration' => '3 Hari 2 Malam',
                 'location' => 'KARIMUNJAWA',
-                'image' => 'packages-galleries/ahG3rt28bDBiPKWwNP2orTQVDdzIKhhq0iA4rVBR.jpg',
+                'image' => 'packages-thumbnails/karimunjawa.webp',
                 'categories' => ['open-trip', 'private-trip', 'family-gathering'],
                 'description' => 'Lepaskan penat di kepulauan tropis Karimunjawa, Jepara, selama 3 hari 2 malam. Nikmati keindahan terumbu karang dan ikan hias saat snorkeling di Pulau Menjangan Kecil, Tanjung Gelam, hingga berfoto di Bukit Love dengan suasana laut yang tenang. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -792,7 +796,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 1950000,
                 'duration' => '3 Hari 2 Malam',
                 'location' => 'DANAU TOBA',
-                'image' => 'packages-galleries/qJMQsbs0K5GoYvPwHaiipFrSbq4l6P3c8ItfIsxi.jpg',
+                'image' => 'packages-thumbnails/danau-toba-samosir.webp',
                 'categories' => ['family-gathering', 'private-trip', 'corporate-outing'],
                 'description' => 'Jelajahi kemegahan danau vulkanik terbesar di Asia Tenggara bersama Arfaka Tour Organizer. Kunjungi Danau Toba, Pulau Samosir, Desa Tomok, Bukit Holbung / Sipiso-piso, serta wisata kuliner legendaris di Kota Medan selama 3 hari 2 malam. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -822,7 +826,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 1850000,
                 'duration' => '3 Hari 2 Malam',
                 'location' => 'PADANG - BUKITTINGGI',
-                'image' => 'packages-galleries/Uj4HDqJKciIuPjNF0Oss9x64EdqaJY7bqSh6swbK.jpg',
+                'image' => 'packages-thumbnails/padang-bukittinggi.webp',
                 'categories' => ['family-gathering', 'private-trip', 'study-tour'],
                 'description' => 'Nikmati keindahan Ranah Minang selama 3 hari 2 malam mulai dari Lembah Anai, Jam Gadang Bukittinggi, Ngarai Sianok, Lembah Harau, Istano Basa Pagaruyung, hingga kuliner otentik Minangkabau yang menggugah selera. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -852,7 +856,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 3350000,
                 'duration' => '3 Hari 2 Malam',
                 'location' => 'DERAWAN',
-                'image' => 'packages-galleries/oFU55YaTMftBf70Ok7zG8JGjvtSNfVgrsemElOTP.png',
+                'image' => 'packages-thumbnails/derawan-maratua.webp',
                 'categories' => ['open-trip', 'private-trip'],
                 'description' => 'Rasakan keajaiban laut Kalimantan Timur di Kepulauan Derawan selama 3 hari 2 malam. Berenang bersama ubur-ubur tidak menyengat di Danau Kakaban, melihat penyu hijau di Sangalaki, bersantai di resort atas air Maratua, dan snorkeling di Gusung Sanggalau. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -881,7 +885,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 3650000,
                 'duration' => '4 Hari 3 Malam',
                 'location' => 'SUMBA',
-                'image' => 'packages-thumbnails/wtSfF83iCAi49CnaITT8HOZCf1cxs3vVkihLPdNa.jpg',
+                'image' => 'packages-thumbnails/sumba-wairinding.webp',
                 'categories' => ['open-trip', 'private-trip'],
                 'description' => 'Jelajahi eksotisme Pulau Sumba dari ujung barat hingga timur selama 4 hari 3 malam. Kunjungi Kampung Adat Ratenggaro, Danau Weekuri, Air Terjun Tanggedu, Bukit Wairinding yang memukau, hingga Pantai Walakiri dengan siluet pohon bakau menari saat senja. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -911,7 +915,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 1150000,
                 'duration' => '3 Hari 2 Malam',
                 'location' => 'SOLO - SEMARANG',
-                'image' => 'packages-galleries/Uj4HDqJKciIuPjNF0Oss9x64EdqaJY7bqSh6swbK.jpg',
+                'image' => 'packages-thumbnails/semarang-solo.webp',
                 'categories' => ['study-tour', 'corporate-outing', 'family-gathering'],
                 'description' => 'Paket wisata edukasi dan budaya ideal untuk rombongan sekolah, kampus, maupun instansi mengunjungi Semarang dan Solo selama 3 hari 2 malam. Mencakup Lawang Sewu, Kota Lama Semarang, Sam Poo Kong, Keraton Surakarta, Museum Manusia Purba Sangiran / Kampung Batik Laweyan. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -941,7 +945,7 @@ class ArfakaContentSeeder extends Seeder
                 'price' => 1450000,
                 'duration' => '4 Hari 3 Malam',
                 'location' => 'BALI',
-                'image' => 'packages-galleries/ahG3rt28bDBiPKWwNP2orTQVDdzIKhhq0iA4rVBR.jpg',
+                'image' => 'packages-thumbnails/bali-study-tour.webp',
                 'categories' => ['study-tour', 'corporate-outing'],
                 'description' => 'Program khusus rombongan sekolah, universitas, dan instansi untuk wisata edukasi sekaligus rekreasi di Pulau Bali selama 4 hari 3 malam. Mencakup kunjungan desa budaya Penglipuran, GWK Cultural Park, Tanah Lot, Pantai Pandawa, serta opsi kunjungan kampus/industri. Harga merupakan estimasi mulai dari.',
                 'itineraries' => [
@@ -1029,32 +1033,487 @@ class ArfakaContentSeeder extends Seeder
         }
     }
 
+    protected function seedAllPackageDetailsAndGalleries(): void
+    {
+        // Bersihkan entri galeri lama yang file fisiknya tidak ada di storage
+        foreach (TravelPackageGallery::all() as $pg) {
+            if (!\Illuminate\Support\Facades\Storage::disk('public')->exists($pg->image)) {
+                $pg->delete();
+            }
+        }
+        foreach (Gallery::all() as $g) {
+            if (!\Illuminate\Support\Facades\Storage::disk('public')->exists($g->image)) {
+                $g->delete();
+            }
+        }
+
+        $detailsMap = [
+            'bali-location' => [
+                'galleries' => [
+                    'packages-thumbnails/bali-paradise.webp',
+                    'galleries/galeri-bali.webp',
+                    'packages-thumbnails/bali-study-tour.webp',
+                ],
+            ],
+            'jakarta-hari-ini' => [
+                'galleries' => [
+                    'packages-thumbnails/jakarta-monas.webp',
+                    'galleries/galeri-pulau-seribu.webp',
+                ],
+            ],
+            'a-little-romance-in-italy' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '10+ PAX' => 35000000,
+                    '6-9 PAX' => 37500000,
+                    '4-5 PAX' => 41000000,
+                    '2-3 PAX' => 46500000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/Ndq4XURO0HbA1X5C2HLUbcTatgaLF96nhLabXTA8.jpg',
+                    'packages-galleries/INDQ5g9sktUiiY9Xm3DSyPl8ZOGhtKRZgis6mjHc.jpg',
+                ],
+            ],
+            'bali-edukasi-study-tour-4h3m' => [
+                'trip_type' => 'study_tour',
+                'tiers' => [
+                    '40+ PAX' => 1450000,
+                    '25-39 PAX' => 1650000,
+                    '15-24 PAX' => 1950000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/bali-study-tour.webp',
+                    'packages-thumbnails/bali-paradise.webp',
+                    'galleries/galeri-bali.webp',
+                ],
+            ],
+            'pangandaran-beach-green-canyon-3h2m' => [
+                'trip_type' => 'all_in_darat',
+                'tiers' => [
+                    '11-15 PAX' => 1150000,
+                    '7-10 PAX' => 1300000,
+                    '4-6 PAX' => 1500000,
+                    '2-3 PAX' => 1950000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/pangandaran-green-canyon.webp',
+                    'galleries/galeri-bandung.webp',
+                ],
+            ],
+            'bandung-ciwidey-lembang-escape-3h2m' => [
+                'trip_type' => 'all_in_darat',
+                'tiers' => [
+                    '11-15 PAX' => 1250000,
+                    '7-10 PAX' => 1450000,
+                    '4-6 PAX' => 1750000,
+                    '2-3 PAX' => 2350000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/bandung-kawah-putih.webp',
+                    'galleries/galeri-bandung.webp',
+                ],
+            ],
+            'dieng-plateau-golden-sunrise-2h1m' => [
+                'trip_type' => 'all_in_darat',
+                'tiers' => [
+                    '11-15 PAX' => 850000,
+                    '7-10 PAX' => 980000,
+                    '4-6 PAX' => 1200000,
+                    '2-3 PAX' => 1650000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/dieng-sikunir.webp',
+                    'galleries/galeri-dieng.webp',
+                ],
+            ],
+            'yogyakarta-heritage-adventure-3h2m' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '11-15 PAX' => 1350000,
+                    '7-10 PAX' => 1550000,
+                    '4-6 PAX' => 1850000,
+                    '2-3 PAX' => 2450000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/yogyakarta-prambanan.webp',
+                    'galleries/galeri-yogyakarta.webp',
+                ],
+            ],
+            'bromo-malang-batu-adventure-3h2m' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '11-15 PAX' => 1450000,
+                    '7-10 PAX' => 1650000,
+                    '4-6 PAX' => 1950000,
+                    '2-3 PAX' => 2650000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/bromo-malang.webp',
+                    'galleries/galeri-bromo.webp',
+                ],
+            ],
+            'labuan-bajo-sailing-komodo-3h2m' => [
+                'trip_type' => 'sailing_trip',
+                'tiers' => [
+                    '11-15 PAX' => 3250000,
+                    '7-10 PAX' => 3550000,
+                    '4-6 PAX' => 3950000,
+                    '2-3 PAX' => 4450000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/labuan-bajo-padar.webp',
+                    'galleries/galeri-labuan-bajo.webp',
+                ],
+            ],
+            'kepulauan-seribu-island-hopping-2h1m' => [
+                'trip_type' => 'all_in_laut',
+                'tiers' => [
+                    '15+ PAX' => 650000,
+                    '7-14 PAX' => 725000,
+                    '4-6 PAX' => 825000,
+                    '2-3 PAX' => 975000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/kepulauan-seribu.webp',
+                    'galleries/galeri-pulau-seribu.webp',
+                ],
+            ],
+            'bogor-puncak-corporate-outbound-2h1m' => [
+                'trip_type' => 'outbound_gathering',
+                'tiers' => [
+                    '40+ PAX' => 750000,
+                    '25-39 PAX' => 850000,
+                    '15-24 PAX' => 980000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/bogor-puncak.webp',
+                    'galleries/galeri-bandung.webp',
+                ],
+            ],
+            'anyer-carita-family-gathering-2h1m' => [
+                'trip_type' => 'outbound_gathering',
+                'tiers' => [
+                    '40+ PAX' => 800000,
+                    '25-39 PAX' => 900000,
+                    '15-24 PAX' => 1050000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/anyer-banten.webp',
+                    'galleries/galeri-pulau-seribu.webp',
+                ],
+            ],
+            'garut-cipanas-kawah-papandayan-2h1m' => [
+                'trip_type' => 'all_in_darat',
+                'tiers' => [
+                    '11-15 PAX' => 850000,
+                    '7-10 PAX' => 980000,
+                    '4-6 PAX' => 1180000,
+                    '2-3 PAX' => 1550000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/garut-papandayan.webp',
+                    'packages-thumbnails/bandung-kawah-putih.webp',
+                ],
+            ],
+            'belitung-laskar-pelangi-island-3h2m' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '11-15 PAX' => 1850000,
+                    '7-10 PAX' => 2050000,
+                    '4-6 PAX' => 2350000,
+                    '2-3 PAX' => 2850000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/belitung-lengkuas.webp',
+                    'galleries/galeri-belitung.webp',
+                ],
+            ],
+            'lombok-gili-trawangan-mandalika-3h2m' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '11-15 PAX' => 2150000,
+                    '7-10 PAX' => 2350000,
+                    '4-6 PAX' => 2650000,
+                    '2-3 PAX' => 3150000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/lombok-gili.webp',
+                    'packages-thumbnails/lombok-honeymoon.webp',
+                ],
+            ],
+            'lombok-romantic-honeymoon-4h3m' => [
+                'trip_type' => 'honeymoon_couple',
+                'tiers' => [
+                    '2 PAX' => 3450000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/lombok-honeymoon.webp',
+                    'packages-thumbnails/lombok-gili.webp',
+                ],
+            ],
+            'raja-ampat-wayag-piaynemo-4h3m' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '11-15 PAX' => 6950000,
+                    '7-10 PAX' => 7650000,
+                    '4-6 PAX' => 8750000,
+                    '2-3 PAX' => 10500000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/raja-ampat-piaynemo.webp',
+                    'galleries/galeri-raja-ampat.webp',
+                ],
+            ],
+            'banyuwangi-ijen-baluran-de-djawatan-3h2m' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '11-15 PAX' => 1350000,
+                    '7-10 PAX' => 1550000,
+                    '4-6 PAX' => 1850000,
+                    '2-3 PAX' => 2350000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/banyuwangi-ijen.webp',
+                    'galleries/galeri-bromo.webp',
+                ],
+            ],
+            'karimunjawa-snorkeling-paradise-3h2m' => [
+                'trip_type' => 'all_in_laut',
+                'tiers' => [
+                    '11-15 PAX' => 1250000,
+                    '7-10 PAX' => 1400000,
+                    '4-6 PAX' => 1650000,
+                    '2-3 PAX' => 2050000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/karimunjawa.webp',
+                    'galleries/galeri-pulau-seribu.webp',
+                ],
+            ],
+            'medan-danau-toba-samosir-3h2m' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '11-15 PAX' => 1950000,
+                    '7-10 PAX' => 2150000,
+                    '4-6 PAX' => 2450000,
+                    '2-3 PAX' => 2950000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/danau-toba-samosir.webp',
+                    'galleries/galeri-danau-toba.webp',
+                ],
+            ],
+            'padang-bukittinggi-minangkabau-3h2m' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '11-15 PAX' => 1850000,
+                    '7-10 PAX' => 2050000,
+                    '4-6 PAX' => 2350000,
+                    '2-3 PAX' => 2850000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/padang-bukittinggi.webp',
+                    'galleries/galeri-bukittinggi.webp',
+                ],
+            ],
+            'derawan-maratua-kakaban-3h2m' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '11-15 PAX' => 3350000,
+                    '7-10 PAX' => 3650000,
+                    '4-6 PAX' => 4150000,
+                    '2-3 PAX' => 4950000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/derawan-maratua.webp',
+                    'galleries/galeri-labuan-bajo.webp',
+                ],
+            ],
+            'sumba-explore-sabana-air-terjun-4h3m' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '11-15 PAX' => 3650000,
+                    '7-10 PAX' => 3950000,
+                    '4-6 PAX' => 4450000,
+                    '2-3 PAX' => 5250000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/sumba-wairinding.webp',
+                    'galleries/galeri-sumba.webp',
+                ],
+            ],
+            'semarang-solo-heritage-study-tour-3h2m' => [
+                'trip_type' => 'study_tour',
+                'tiers' => [
+                    '40+ PAX' => 1150000,
+                    '25-39 PAX' => 1300000,
+                    '15-24 PAX' => 1550000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/semarang-solo.webp',
+                    'galleries/galeri-yogyakarta.webp',
+                ],
+            ],
+            'singapura-malaysia-twin-city-4h3m' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '15+ PAX' => 5950000,
+                    '10-14 PAX' => 6350000,
+                    '6-9 PAX' => 6950000,
+                    '2-5 PAX' => 7850000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/singapura-malaysia.webp',
+                    'galleries/galeri-singapura.webp',
+                ],
+            ],
+            'bangkok-pattaya-city-culinary-4h3m' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '15+ PAX' => 6250000,
+                    '10-14 PAX' => 6650000,
+                    '6-9 PAX' => 7250000,
+                    '2-5 PAX' => 8150000,
+                ],
+                'galleries' => [
+                    'packages-thumbnails/bangkok-pattaya.webp',
+                    'galleries/galeri-bangkok.webp',
+                ],
+            ],
+            'tukurasu' => [
+                'trip_type' => 'land_tour',
+                'tiers' => [
+                    '10+ PAX' => 18000000,
+                    '6-9 PAX' => 19500000,
+                    '4-5 PAX' => 21500000,
+                    '2-3 PAX' => 24500000,
+                ],
+            ],
+        ];
+
+        foreach ($detailsMap as $slug => $cfg) {
+            $package = TravelPackage::where('slug', $slug)->first();
+            if (!$package) {
+                continue;
+            }
+
+            if (!empty($cfg['tiers'])) {
+                foreach ($cfg['tiers'] as $paxLabel => $price) {
+                    TravelPackageDetail::updateOrCreate(
+                        [
+                            'travel_package_id' => $package->id,
+                            'participant_count' => $paxLabel,
+                            'trip_type' => $cfg['trip_type'],
+                        ],
+                        ['price' => $price]
+                    );
+                }
+            }
+
+            if (!empty($cfg['galleries'])) {
+                foreach ($cfg['galleries'] as $idx => $imgPath) {
+                    TravelPackageGallery::updateOrCreate(
+                        [
+                            'travel_package_id' => $package->id,
+                            'order' => $idx + 1,
+                        ],
+                        ['image' => $imgPath]
+                    );
+                }
+            }
+        }
+    }
+
     protected function polishGalleries(): void
     {
-        $updates = [
-            'galleries/01M42GG80YRFPF9W374QKYSHM5.jpg' => [
+        $items = [
+            'galleries/galeri-pulau-seribu.webp' => [
+                'location' => 'Pulau Seribu',
                 'customer' => 'Tim Arfaka',
                 'caption' => 'Dokumentasi keseruan wisata bahari dan jelajah pulau di Kepulauan Seribu bersama Arfaka Tour.',
             ],
             'galleries/VJBLNnetY4jQ9o7HUsrFMJJBId8IKPM6KC2jZ9aU.jpg' => [
+                'location' => 'Italia',
                 'customer' => 'Yudikandar',
                 'caption' => 'Momen perjalanan wisata Eropa menikmati keindahan arsitektur klasik di Milan, Italia.',
             ],
-            'galleries/XfU4USi49lJR5EFgeKMhYky4N0kBQBUU0lbMgCwM.jpg' => [
+            'galleries/galeri-bali.webp' => [
+                'location' => 'Bali',
                 'customer' => 'Herman Family',
-                'caption' => 'Liburan keluarga penuh kehangatan menikmati panorama pantai eksotis di Bali.',
+                'caption' => 'Liburan keluarga penuh kehangatan menikmati panorama pantai eksotis di Nusa Penida & Bali.',
             ],
             'galleries/gHpuBqHDoMa8XZrU9Cto2nC9kCDIuxyvFV7VYRaw.jpg' => [
+                'location' => 'Jepang',
                 'customer' => 'Bapak Alamagus',
                 'caption' => 'Menikmati pemandangan ikonik Gunung Fuji yang memukau dalam rangkaian tur Jepang.',
             ],
+            'galleries/galeri-bromo.webp' => [
+                'location' => 'Bromo - Malang',
+                'customer' => 'Peserta Open Trip Arfaka',
+                'caption' => 'Panorama kaldera Gunung Bromo yang megah saat perjalanan Jeep 4x4 pagi hari.',
+            ],
+            'galleries/galeri-yogyakarta.webp' => [
+                'location' => 'Yogyakarta',
+                'customer' => 'Rombongan Study Tour',
+                'caption' => 'Kunjungan wisata sejarah dan budaya Nusantara di kawasan candi ikonik Yogyakarta.',
+            ],
+            'galleries/galeri-labuan-bajo.webp' => [
+                'location' => 'Labuan Bajo',
+                'customer' => 'Sailing Komodo Trip',
+                'caption' => 'Suasana dermaga Labuan Bajo sebelum berlayar menjelajahi Taman Nasional Komodo.',
+            ],
+            'galleries/galeri-raja-ampat.webp' => [
+                'location' => 'Raja Ampat',
+                'customer' => 'Private Trip Papua Barat',
+                'caption' => 'Keindahan gugusan pulau karst dan perairan jernih khas Raja Ampat.',
+            ],
+            'galleries/galeri-danau-toba.webp' => [
+                'location' => 'Danau Toba',
+                'customer' => 'Family Gathering Sumatera',
+                'caption' => 'Lanskap tenang Danau Toba dan perbukitan hijau Pulau Samosir.',
+            ],
+            'galleries/galeri-bukittinggi.webp' => [
+                'location' => 'Padang - Bukittinggi',
+                'customer' => 'Wisata Ranah Minang',
+                'caption' => 'Berfoto di ikon bersejarah Jam Gadang di jantung Kota Bukittinggi.',
+            ],
+            'galleries/galeri-belitung.webp' => [
+                'location' => 'Belitung',
+                'customer' => 'Island Hopping Belitung',
+                'caption' => 'Formasi batu granit raksasa yang unik di Pantai Tanjung Tinggi, Belitung.',
+            ],
+            'galleries/galeri-bandung.webp' => [
+                'location' => 'Bandung',
+                'customer' => 'Outing Perusahaan',
+                'caption' => 'Menikmati udara sejuk pegunungan dan kawah wisata alam di Bandung Utara.',
+            ],
+            'galleries/galeri-sumba.webp' => [
+                'location' => 'Sumba',
+                'customer' => 'Explore Tanah Sumba',
+                'caption' => 'Air jernih berwarna biru kehijauan di laguna alami Danau Weekuri, Sumba.',
+            ],
+            'galleries/galeri-singapura.webp' => [
+                'location' => 'Singapura - Malaysia',
+                'customer' => 'Grup Wisata 2 Negara',
+                'caption' => 'Kemegahan Supertree Grove di Gardens by the Bay saat city tour Singapura.',
+            ],
+            'galleries/galeri-bangkok.webp' => [
+                'location' => 'Thailand',
+                'customer' => 'Bangkok Pattaya Tour',
+                'caption' => 'Pemandangan pesisir teluk Pattaya yang memikat dari sudut pandang bukit.',
+            ],
+            'galleries/galeri-dieng.webp' => [
+                'location' => 'Dieng',
+                'customer' => 'Open Trip Dieng',
+                'caption' => 'Kompleks Candi Arjuna yang diselimuti kabut tipis pagi di Dataran Tinggi Dieng.',
+            ],
         ];
 
-        foreach ($updates as $image => $fields) {
-            $gallery = Gallery::where('image', $image)->first();
-            if ($gallery) {
-                $gallery->update($fields);
-            }
+        foreach ($items as $image => $fields) {
+            Gallery::updateOrCreate(
+                ['image' => $image],
+                $fields
+            );
         }
     }
 }

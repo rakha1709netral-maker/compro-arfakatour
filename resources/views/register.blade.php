@@ -13,7 +13,7 @@
 
             {{-- Sisi Kanan (Gambar Destinasi - Dibalik posisinya untuk variasi) --}}
             <div class="hidden md:block md:w-1/2 relative">
-                <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?q=80&w=1000" alt="Register Background"
+                <img src="{{ asset('img/homepage.avif') }}" alt="Register Background"
                     class="absolute inset-0 w-full h-full object-cover">
                 <div class="absolute inset-0 bg-linear-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
                 <div class="absolute bottom-0 left-0 p-10 text-white">

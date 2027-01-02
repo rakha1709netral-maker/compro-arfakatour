@@ -1,11 +1,11 @@
 @props(['paket'])
 
 <div data-aos="fade-up"
-    class="group flex flex-col bg-white border border-gray-100 rounded-3xl shadow-sm overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+    class="group flex flex-col h-full bg-white border border-gray-100 rounded-3xl shadow-sm overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
 
     {{-- Bagian Gambar --}}
-    <div class="relative overflow-hidden">
-        <img class="w-full h-60 object-cover transition-transform duration-700 group-hover:scale-110"
+    <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 shrink-0">
+        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
             src="{{ Storage::url($paket->image) }}" alt="{{ $paket->name }}" loading="lazy" />
 
         <div

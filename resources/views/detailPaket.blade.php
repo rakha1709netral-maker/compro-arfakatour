@@ -299,22 +299,66 @@
             <div class="lg:w-1/3">
                 @php
                     $waNumber = \App\Models\CompanyProfile::formatWhatsapp($no_wa ?? '');
+                    $tierList = ($filteredDetails ?? collect())->map(function ($d) {
+                        $raw = strtoupper(trim($d->participant_count));
+                        $min = 1;
+                        $max = 9999;
+                        if (preg_match('/(\d+)\s*[-–]\s*(\d+)/', $raw, $m)) {
+                            $min = (int) $m[1];
+                            $max = (int) $m[2];
+                        } elseif (preg_match('/(\d+)\s*\+/', $raw, $m)) {
+                            $min = (int) $m[1];
+                            $max = 9999;
+                        } elseif (preg_match('/(\d+)/', $raw, $m)) {
+                            $min = (int) $m[1];
+                            $max = (int) $m[1];
+                        }
+                        return [
+                            'label' => $d->participant_count,
+                            'trip_type' => $d->trip_type,
+                            'trip_label' => $d->trip_label,
+                            'min' => $min,
+                            'max' => $max,
+                            'price' => (int) $d->price,
+                        ];
+                    })->values();
+                    $availableTripTypes = $tierList->pluck('trip_label', 'trip_type')->unique()->toArray();
                 @endphp
-                <div class="bg-white rounded-3xl p-8 border border-gray-200 shadow-xl sticky top-28"
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-gray-200 shadow-xl sticky top-28"
                     x-data="{
-                        pax: 2,
+                        pax: {{ $tierList->isNotEmpty() ? max(2, (int) $tierList->min('min')) : 2 }},
                         tanggal: '',
+                        selectedTripType: @js(array_key_first($availableTripTypes) ?? ''),
                         basePrice: {{ (int) $package->price }},
+                        tiers: @js($tierList),
                         packageName: @js($package->name),
                         duration: @js($package->duration),
                         waNumber: @js($waNumber),
                         formatRupiah(n) {
                             return new Intl.NumberFormat('id-ID').format(n);
                         },
+                        activeTier() {
+                            const pool = this.selectedTripType
+                                ? this.tiers.filter(t => t.trip_type === this.selectedTripType)
+                                : this.tiers;
+                            if (!pool.length) return null;
+                            const exact = pool.find(t => this.pax >= t.min && this.pax <= t.max);
+                            if (exact) return exact;
+                            const sorted = [...pool].sort((a, b) => a.min - b.min);
+                            if (this.pax < sorted[0].min) return sorted[0];
+                            return sorted[sorted.length - 1];
+                        },
+                        unitPrice() {
+                            const t = this.activeTier();
+                            return t ? t.price : this.basePrice;
+                        },
                         whatsappUrl() {
                             if (!this.waNumber) return '/custom-paket';
+                            const t = this.activeTier();
+                            const tierInfo = t ? `\nTier Harga: ${t.label} (${t.trip_label})` : '';
                             const tglText = this.tanggal ? `\nRencana Tanggal: ${this.tanggal}` : '';
-                            const msg = `Halo Arfaka Tour & Travel,\nSaya tertarik dengan paket *${this.packageName}* (${this.duration}).\nJumlah Peserta: ${this.pax} orang${tglText}\nEstimasi Total: Rp ${this.formatRupiah(this.pax * this.basePrice)}\nMohon info ketersediaan, rincian harga resmi, dan pemesanannya.`;
+                            const total = this.pax * this.unitPrice();
+                            const msg = `Halo Arfaka Tour & Travel,\nSaya tertarik dengan paket *${this.packageName}* (${this.duration}).${tierInfo}\nJumlah Peserta: ${this.pax} orang${tglText}\nEstimasi Harga/pax: Rp ${this.formatRupiah(this.unitPrice())}\nEstimasi Total: Rp ${this.formatRupiah(total)}\nMohon info ketersediaan, rincian harga resmi, dan pemesanannya.`;
                             return `https://wa.me/${this.waNumber}?text=${encodeURIComponent(msg)}`;
                         }
                     }">
@@ -324,43 +368,56 @@
                             Rp {{ number_format($package->price, 0, ',', '.') }}
                             <span class="text-sm font-normal text-gray-400">/ pax</span>
                         </div>
-                        <p class="text-xs text-gray-400 mt-1 leading-relaxed">
-                            *Harga estimasi per peserta, dapat berubah menyesuaikan tanggal &amp; jumlah peserta.
+                        <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+                            *Harga estimasi per peserta (belum termasuk tiket pesawat/kereta menuju meeting point kecuali tertulis), dapat berubah saat high season &amp; menyesuaikan jumlah peserta.
                         </p>
                     </div>
 
-                    <div class="space-y-4 mb-6">
+                    <div class="space-y-3 mb-6 text-sm">
                         <div class="flex items-center text-gray-600">
-                            <svg class="w-5 h-5 mr-3 text-travel-secondary" fill="none" stroke="currentColor"
+                            <svg class="w-5 h-5 mr-3 text-travel-secondary shrink-0" fill="none" stroke="currentColor"
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
                             <span class="font-medium">Durasi:</span> <span
-                                class="ml-auto">{{ $package->duration }}</span>
+                                class="ml-auto font-semibold text-gray-900">{{ $package->duration }}</span>
                         </div>
                         <div class="flex items-center text-gray-600">
-                            <svg class="w-5 h-5 mr-3 text-travel-secondary" fill="none" stroke="currentColor"
+                            <svg class="w-5 h-5 mr-3 text-travel-secondary shrink-0" fill="none" stroke="currentColor"
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
                                 </path>
                             </svg>
                             <span class="font-medium">Lokasi:</span> <span
-                                class="ml-auto">{{ $package->location }}</span>
+                                class="ml-auto font-semibold text-gray-900">{{ $package->location }}</span>
                         </div>
                     </div>
 
-                    {{-- Kalkulator Estimasi Grup --}}
+                    {{-- Kalkulator Estimasi Grup Terintegrasi Tier --}}
                     <div class="bg-zinc-50 rounded-2xl p-4 border border-gray-100 mb-6 space-y-3">
+                        @if (count($availableTripTypes) > 1)
+                            <div>
+                                <label class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-1">Tipe Paket</label>
+                                <select x-model="selectedTripType"
+                                    class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-700 outline-none focus:border-travel-primary">
+                                    @foreach ($availableTripTypes as $tKey => $tLabel)
+                                        <option value="{{ $tKey }}">{{ $tLabel }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        @endif
+
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-gray-600 uppercase tracking-wider">Jumlah Peserta</span>
                             <div class="flex items-center gap-2">
-                                <button type="button" @click="pax = Math.max(1, pax - 1)"
-                                    class="w-7 h-7 rounded-lg bg-white border border-gray-200 hover:bg-gray-100 font-bold text-gray-700 cursor-pointer">−</button>
-                                <span class="w-8 text-center font-bold text-gray-900 text-sm" x-text="pax"></span>
-                                <button type="button" @click="pax++"
-                                    class="w-7 h-7 rounded-lg bg-white border border-gray-200 hover:bg-gray-100 font-bold text-gray-700 cursor-pointer">+</button>
+                                <button type="button" @click="pax = Math.max(1, pax - 1)" aria-label="Kurangi peserta"
+                                    class="w-9 h-9 rounded-lg bg-white border border-gray-200 hover:bg-gray-100 font-bold text-gray-700 cursor-pointer">−</button>
+                                <input type="number" x-model.number="pax" min="1" max="500"
+                                    class="w-12 text-center font-bold text-gray-900 text-sm bg-white border border-gray-200 rounded-lg py-1.5 outline-none focus:border-travel-primary">
+                                <button type="button" @click="pax++" aria-label="Tambah peserta"
+                                    class="w-9 h-9 rounded-lg bg-white border border-gray-200 hover:bg-gray-100 font-bold text-gray-700 cursor-pointer">+</button>
                             </div>
                         </div>
 
@@ -370,18 +427,26 @@
                                 class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs text-gray-700 outline-none focus:border-travel-primary">
                         </div>
 
-                        <div class="pt-2 border-t border-gray-200 flex items-center justify-between">
-                            <span class="text-xs text-gray-500 font-medium">Estimasi Total (<span x-text="pax"></span> pax)</span>
-                            <span class="text-sm font-extrabold text-gray-900" x-text="'Rp ' + formatRupiah(pax * basePrice)"></span>
+                        <div class="pt-2.5 border-t border-gray-200 space-y-1">
+                            <template x-if="activeTier()">
+                                <div class="flex items-center justify-between text-xs text-gray-500">
+                                    <span>Tier aktif (<span class="font-semibold text-gray-700" x-text="activeTier().label"></span>)</span>
+                                    <span class="font-semibold text-travel-secondary" x-text="'Rp ' + formatRupiah(unitPrice()) + ' / pax'"></span>
+                                </div>
+                            </template>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-600 font-semibold">Estimasi Total (<span x-text="pax"></span> pax)</span>
+                                <span class="text-base font-extrabold text-gray-900" x-text="'Rp ' + formatRupiah(pax * unitPrice())"></span>
+                            </div>
                         </div>
                     </div>
 
                     <a :href="whatsappUrl()" @if($waNumber) target="_blank" rel="noopener noreferrer" @endif
-                        class="block w-full text-center bg-gray-900 hover:bg-black text-travel-tertiary font-bold text-lg py-4 rounded-full transition-colors shadow-lg">
+                        class="block w-full text-center bg-gray-900 hover:bg-black text-travel-tertiary font-bold text-base md:text-lg py-4 rounded-full transition-colors shadow-lg">
                         Pesan via WhatsApp
                     </a>
 
-                    <p class="text-center text-sm text-gray-400 mt-4">Konsultasi gratis &amp; penawaran resmi via admin</p>
+                    <p class="text-center text-xs text-gray-400 mt-4">Konsultasi gratis &amp; penawaran resmi via admin</p>
                 </div>
             </div>
 
