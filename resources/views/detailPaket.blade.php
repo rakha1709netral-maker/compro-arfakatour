@@ -297,18 +297,39 @@
             </div>
 
             <div class="lg:w-1/3">
-                <div class="bg-white rounded-3xl p-8 border border-gray-200 shadow-xl sticky top-28">
+                @php
+                    $waNumber = \App\Models\CompanyProfile::formatWhatsapp($no_wa ?? '');
+                @endphp
+                <div class="bg-white rounded-3xl p-8 border border-gray-200 shadow-xl sticky top-28"
+                    x-data="{
+                        pax: 2,
+                        tanggal: '',
+                        basePrice: {{ (int) $package->price }},
+                        packageName: @js($package->name),
+                        duration: @js($package->duration),
+                        waNumber: @js($waNumber),
+                        formatRupiah(n) {
+                            return new Intl.NumberFormat('id-ID').format(n);
+                        },
+                        whatsappUrl() {
+                            if (!this.waNumber) return '/custom-paket';
+                            const tglText = this.tanggal ? `\nRencana Tanggal: ${this.tanggal}` : '';
+                            const msg = `Halo Arfaka Tour & Travel,\nSaya tertarik dengan paket *${this.packageName}* (${this.duration}).\nJumlah Peserta: ${this.pax} orang${tglText}\nEstimasi Total: Rp ${this.formatRupiah(this.pax * this.basePrice)}\nMohon info ketersediaan, rincian harga resmi, dan pemesanannya.`;
+                            return `https://wa.me/${this.waNumber}?text=${encodeURIComponent(msg)}`;
+                        }
+                    }">
                     <div class="mb-6">
                         <span class="text-gray-500 text-sm font-medium">Estimasi Mulai Dari</span>
                         <div class="text-3xl font-black text-gray-900 mt-1">
                             Rp {{ number_format($package->price, 0, ',', '.') }}
+                            <span class="text-sm font-normal text-gray-400">/ pax</span>
                         </div>
                         <p class="text-xs text-gray-400 mt-1 leading-relaxed">
                             *Harga estimasi per peserta, dapat berubah menyesuaikan tanggal &amp; jumlah peserta.
                         </p>
                     </div>
 
-                    <div class="space-y-4 mb-8">
+                    <div class="space-y-4 mb-6">
                         <div class="flex items-center text-gray-600">
                             <svg class="w-5 h-5 mr-3 text-travel-secondary" fill="none" stroke="currentColor"
                                 viewBox="0 0 24 24">
@@ -330,25 +351,61 @@
                         </div>
                     </div>
 
-                    @php
-                        $waNumber = \App\Models\CompanyProfile::formatWhatsapp($no_wa ?? '');
-                        $pesanWA =
-                            "Halo Arfaka Tour & Travel,\nSaya tertarik dengan paket *" .
-                            $package->name .
-                            "* (" . $package->duration . ").\nMohon info ketersediaan, rincian harga resmi, dan pemesanannya.";
-                        $urlWA = $waNumber ? ('https://wa.me/' . $waNumber . '?text=' . urlencode($pesanWA)) : '#';
-                    @endphp
+                    {{-- Kalkulator Estimasi Grup --}}
+                    <div class="bg-zinc-50 rounded-2xl p-4 border border-gray-100 mb-6 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-gray-600 uppercase tracking-wider">Jumlah Peserta</span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" @click="pax = Math.max(1, pax - 1)"
+                                    class="w-7 h-7 rounded-lg bg-white border border-gray-200 hover:bg-gray-100 font-bold text-gray-700 cursor-pointer">−</button>
+                                <span class="w-8 text-center font-bold text-gray-900 text-sm" x-text="pax"></span>
+                                <button type="button" @click="pax++"
+                                    class="w-7 h-7 rounded-lg bg-white border border-gray-200 hover:bg-gray-100 font-bold text-gray-700 cursor-pointer">+</button>
+                            </div>
+                        </div>
 
-                    <a href="{{ $urlWA }}" @if($waNumber) target="_blank" rel="noopener noreferrer" @endif
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-1">Rencana Berangkat (Opsional)</label>
+                            <input type="date" x-model="tanggal" min="{{ date('Y-m-d') }}"
+                                class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs text-gray-700 outline-none focus:border-travel-primary">
+                        </div>
+
+                        <div class="pt-2 border-t border-gray-200 flex items-center justify-between">
+                            <span class="text-xs text-gray-500 font-medium">Estimasi Total (<span x-text="pax"></span> pax)</span>
+                            <span class="text-sm font-extrabold text-gray-900" x-text="'Rp ' + formatRupiah(pax * basePrice)"></span>
+                        </div>
+                    </div>
+
+                    <a :href="whatsappUrl()" @if($waNumber) target="_blank" rel="noopener noreferrer" @endif
                         class="block w-full text-center bg-gray-900 hover:bg-black text-travel-tertiary font-bold text-lg py-4 rounded-full transition-colors shadow-lg">
                         Pesan via WhatsApp
                     </a>
 
-                    <p class="text-center text-sm text-gray-400 mt-4">Pemesanan aman & dilayani 24/7</p>
+                    <p class="text-center text-sm text-gray-400 mt-4">Konsultasi gratis &amp; penawaran resmi via admin</p>
                 </div>
             </div>
 
         </div>
+
+        {{-- Paket Wisata Terkait --}}
+        @if (isset($relatedPackages) && $relatedPackages->isNotEmpty())
+            <section class="mt-20 pt-14 border-t border-gray-200">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-travel-primary font-bold tracking-widest text-xs uppercase block mb-2">Jelajahi Lebih Banyak</span>
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900">Paket Wisata Lainnya</h2>
+                    </div>
+                    <a href="{{ route('packages.index') }}" class="text-sm font-semibold text-gray-900 hover:text-travel-primary transition">
+                        Lihat Semua Paket →
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    @foreach ($relatedPackages as $related)
+                        <x-tour-card :paket="$related" />
+                    @endforeach
+                </div>
+            </section>
+        @endif
     </main>
 
 

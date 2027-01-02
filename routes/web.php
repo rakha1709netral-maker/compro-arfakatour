@@ -12,6 +12,10 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/paket-wisata/detail/{slug}', [TravelPackageController::class, 'show'])
     ->name('packages.detailPaket');
 
+// Katalog semua paket dengan filter & pencarian global
+Route::get('/katalog-paket', [TravelPackageController::class, 'index'])
+    ->name('packages.index');
+
 // Halaman pilih tipe (domestik / mancanegara)
 Route::get('/paket-wisata', [HomeController::class, 'showLocations'])
     ->name('packages.tipe');

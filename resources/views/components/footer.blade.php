@@ -34,7 +34,8 @@
             <div>
                 <h3 class="text-white font-semibold mb-6 uppercase tracking-wider text-sm">Jelajahi</h3>
                 <ul class="space-y-4 text-sm">
-                    <li><a href="{{ route('packages.tipe') }}" class="hover:text-white transition-colors duration-300">Semua Destinasi</a></li>
+                    <li><a href="{{ route('packages.index') }}" class="hover:text-white transition-colors duration-300">Katalog Semua Paket</a></li>
+                    <li><a href="{{ route('packages.tipe') }}" class="hover:text-white transition-colors duration-300">Pilih Wilayah Destinasi</a></li>
                     <li><a href="/custom-paket" class="hover:text-white transition-colors duration-300">Custom Paket Wisata</a></li>
                     <li><a href="{{ route('gallery') }}" class="hover:text-white transition-colors duration-300">Galeri Perjalanan</a></li>
                 </ul>

@@ -36,6 +36,22 @@
 
     {{-- Main Content: Gallery Grid --}}
     <main class="max-w-7xl mx-auto px-4 md:px-4 lg:px-0 -mt-12 relative z-10 mb-24">
+        @if (isset($locations) && $locations->isNotEmpty())
+            <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-4 mb-8 flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mr-2">Filter Destinasi:</span>
+                <a href="{{ route('gallery') }}"
+                    class="px-4 py-1.5 rounded-full text-xs font-semibold transition {{ !request('lokasi') ? 'bg-travel-primary text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
+                    Semua
+                </a>
+                @foreach ($locations as $loc)
+                    <a href="{{ route('gallery', ['lokasi' => $loc]) }}"
+                        class="px-4 py-1.5 rounded-full text-xs font-semibold transition {{ request('lokasi') === $loc ? 'bg-travel-primary text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
+                        {{ $loc }}
+                    </a>
+                @endforeach
+            </div>
+        @endif
+
         <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
             @foreach ($galeri as $foto)
                 <div data-aos="fade-up"

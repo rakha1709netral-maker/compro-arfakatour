@@ -11,7 +11,11 @@
         <nav class="flex">
             <x-nav-link href="/" :active="request()->routeIs('home')">Beranda</x-nav-link>
             <!-- Dropdown Destinasi Desktop -->
-            <x-nav-dropdown title="Destinasi" :active="request()->routeIs('packages.by-tipe')">
+            <x-nav-dropdown title="Destinasi" :active="request()->routeIs('packages.*')">
+                <a href="{{ route('packages.index') }}"
+                    class="block px-6 py-4 text-lg {{ request()->routeIs('packages.index') ? 'text-travel-primary font-bold' : 'text-gray-500' }} hover:bg-travel-primary/20 hover:text-gray-900 font-medium transition-colors">
+                    Semua Paket
+                </a>
                 <a href="{{ route('packages.by-tipe', ['tipe' => 'domestik']) }}"
                     class="block px-6 py-4 text-lg {{ request()->is('paket-wisata/domestik') ? 'text-travel-primary font-bold' : 'text-gray-500' }} hover:bg-travel-primary/20 hover:text-gray-900 font-medium transition-colors">
                     Domestik
@@ -103,6 +107,10 @@
 
             <div x-show="open" x-transition class="flex flex-col pl-4 mt-3 space-y-3 border-l-2 border-travel-primary"
                 style="display: none;">
+                <a href="{{ route('packages.index') }}"
+                    class="text-base {{ request()->routeIs('packages.index') ? 'text-travel-primary font-bold' : 'text-gray-600 hover:text-travel-primary' }} font-medium transition-colors cursor-pointer">
+                    Semua Paket
+                </a>
                 <a href="{{ route('packages.by-tipe', 'domestik') }}"
                     class="text-base {{ request()->is('paket-wisata/domestik') ? 'text-travel-primary font-bold' : 'text-gray-600 hover:text-travel-primary' }} font-medium transition-colors cursor-pointer">
                     Domestik
